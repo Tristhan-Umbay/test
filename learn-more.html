@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn More | NNCHS Research Hub</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Background and text colors */
+body {
+  background: linear-gradient(135deg, hsl(220, 90%, 15%), hsl(220, 80%, 20%), hsl(230, 70%, 25%));
+  color: #f4f6fa;
+  overflow-x: hidden;
+  transition: background 0.5s, color 0.5s;
+}
+
+/* Light mode */
+body.light-mode {
+  background: linear-gradient(135deg, hsl(220, 20%, 95%), hsl(220, 15%, 90%), hsl(230, 10%, 85%));
+  color: #1a1a1a;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Back Button */
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 30px;
+  background: linear-gradient(90deg, hsl(220, 90%, 56%), hsl(280, 80%, 60%));
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+.back-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Main layout */
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100px 5%;
+  text-align: center;
+  animation: fadeIn 1s ease-out forwards;
+}
+
+/* Titles and paragraphs */
+h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, hsl(220, 90%, 65%), hsl(280, 80%, 70%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, hsl(220, 90%, 60%), hsl(280, 80%, 65%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+p, li {
+  color: hsl(220, 30%, 90%);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* ✅ Better text color in light mode */
+body.light-mode p,
+body.light-mode li,
+body.light-mode .answer {
+  color: #222;
+}
+
+/* Card design */
+.content-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 40px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  margin-bottom: 40px;
+  width: 100%;
+  max-width: 1200px;
+  text-align: left;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+.content-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ✅ Light mode cards */
+body.light-mode .content-card {
+  background: rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+body.light-mode .content-card:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Features section */
+.features-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Possible Questions Section */
+.questions-section {
+  margin-top: 2rem;
+}
+.question {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.question:hover {
+  background: linear-gradient(90deg, hsl(220, 90%, 56%), hsl(280, 80%, 60%));
+  transform: scale(1.02);
+}
+.answer {
+  display: none;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  color: hsl(220, 30%, 90%);
+}
+
+/* ✅ Light mode question cards */
+body.light-mode .question {
+  background: rgba(0, 0, 0, 0.1);
+  color: #000;
+}
+body.light-mode .question:hover {
+  background: linear-gradient(90deg, hsl(220, 80%, 70%), hsl(280, 70%, 75%));
+  color: #fff;
+}
+body.light-mode .answer {
+  background: rgba(0, 0, 0, 0.05);
+  color: #111;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 0.9rem;
+  color: hsl(220, 10%, 75%);
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(6px);
+  margin-top: 40px;
+}
+
+/* Light mode footer */
+body.light-mode footer {
+  background: rgba(255, 255, 255, 0.4);
+  color: #333;
+}
+</style>
+</head>
+
+<body>
+
+<button class="back-btn" onclick="window.history.back()">← Back</button>
+
+<div class="content-wrapper">
+  <div class="content-card fade-in">
+    <h1>Learn More About NNCHS Research Hub</h1>
+    <p>The NNCHS Research Hub is a collaborative platform for researchers, students, and professionals. It provides a space for sharing ideas, conducting projects, and developing innovative solutions.</p>
+  </div>
+
+  <div class="features-wrapper fade-in">
+    <div class="content-card">
+      <h2>Features</h2>
+      <ul>
+        <li>Collaborative Projects</li>
+        <li>Strand-Based Research Organization</li>
+        <li>Resource Sharing</li>
+        <li>Language Support (English, Tagalog, Bisaya)</li>
+        <li>Dark Mode and Font Size Settings</li>
+        <li>Yearly Research Projects Overview</li>
+      </ul>
+    </div>
+
+    <div class="content-card">
+      <h2>Possible Questions</h2>
+      <div class="questions-section" id="questionList"></div>
+      <div id="answerDisplay"></div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 NNCHS Research Hub.</footer>
+
+<script>
+/* ✅ Questions and Answers */
+const qaData = [
+  { q: "What is NNCHS Research Hub?", a: "It’s a collaborative platform for students and teachers to develop, share, and publish research projects." },
+  { q: "What strands are supported?", a: "The hub supports all strands — STEM, HUMSS, ABM, ICT, TVL, AFA, and GAS — each with unique research focuses." },
+  { q: "How can I join a project?", a: "Log in to your account, go to the projects page, and click 'Join Project'. You can collaborate with your chosen strand group." },
+  { q: "What are the yearly projects?", a: "Each year, the hub highlights strand-specific projects like STEM Robotics, HUMSS Social Studies, and AFA Fishery Innovations." },
+  { q: "Does it support multiple languages?", a: "Yes! The hub supports English, Tagalog, and Bisaya for accessibility." },
+  { q: "What is the purpose of the hub?", a: "To promote innovation, collaboration, and critical thinking through research across all strands." },
+];
+
+/* ✅ Generate Question Buttons */
+const questionList = document.getElementById("questionList");
+const answerDisplay = document.getElementById("answerDisplay");
+
+qaData.forEach(item => {
+  const qBtn = document.createElement("div");
+  qBtn.classList.add("question");
+  qBtn.textContent = item.q;
+  qBtn.onclick = () => showAnswer(item.a);
+  questionList.appendChild(qBtn);
+});
+
+function showAnswer(answerText) {
+  answerDisplay.innerHTML = `<div class='answer fade-in'>${answerText}</div>`;
+  const answerBox = answerDisplay.querySelector(".answer");
+  answerBox.style.display = "block";
+}
+
+/* ✅ Sync Dark Mode with index.html */
+window.addEventListener("load", () => {
+  const darkModeEnabled = localStorage.getItem("darkMode") === "true";
+  if (!darkModeEnabled) {
+    document.body.classList.add("light-mode");
+  }
+});
+</script>
+
+</body>
+</html>
